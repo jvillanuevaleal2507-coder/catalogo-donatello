@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { track } from "@vercel/analytics";
+import catalogThumbnails from "./catalogThumbnails.json";
 import CatalogAssistant from "./CatalogAssistant.jsx";
 
 const motionPreviewStyles = `
@@ -80,8 +81,11 @@ function buildWhatsAppLink(product) {
 }
 
 function thumbnailUrl(src) {
-  if (!src || !src.includes("/storage/v1/object/public/")) return src;
-  // Supabase Image Transformations: if unavailable, onError falls back to original.
+  if (!src) return src;
+  // Match the exact source URL: replacing a product photo automatically invalidates
+  // its old cached thumbnail. New products keep working through the live source.
+  if (Object.hasOwn(catalogThumbnails, src)) return catalogThumbnails[src];
+  if (!src.includes("/storage/v1/object/public/")) return src;
   return src.replace("/storage/v1/object/public/", "/storage/v1/render/image/public/") + (src.includes("?") ? "&" : "?") + "width=480&quality=70&resize=contain";
 }
 
@@ -102,9 +106,13 @@ function ProgressiveProductImage({ src, alt }) {
 }
 
 function ProductImage({ src, alt, thumbnail = false, priority = false }) {
-  if (!src) {
+  const candidate = thumbnail ? thumbnailUrl(src) : src;
+  const [failure, setFailure] = useState(null);
+  const failed = failure?.source === candidate ? failure.stage : 0;
+
+  if (!src || failed === 2) {
     return (
-      <div className="product-image placeholder">
+      <div className="product-image placeholder" role="img" aria-label={alt || "Imagen no disponible"}>
         <span>VD</span>
       </div>
     );
@@ -112,19 +120,14 @@ function ProductImage({ src, alt, thumbnail = false, priority = false }) {
 
   return (
     <img
+      key={candidate}
       className="product-image"
-      src={thumbnail ? thumbnailUrl(src) : src}
+      src={failed === 1 ? src : candidate}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
-      onError={(event) => {
-        if (thumbnail && event.currentTarget.src !== src) {
-          event.currentTarget.src = src;
-        } else {
-          event.currentTarget.style.display = "none";
-        }
-      }}
+      onError={() => setFailure({ source: candidate, stage: failed === 0 && candidate !== src ? 1 : 2 })}
     />
   );
 }
@@ -137,6 +140,16 @@ function getProductImages(product) {
     product?.image_url_3,
     product?.image_url_4,
   ].filter((image) => Boolean(String(image || "").trim()));
+}
+
+// Use the original primary photo when possible. For a previously unavailable
+// primary photo, a cached secondary image from the SAME product is preferred.
+function getPreviewImage(product) {
+  const images = getProductImages(product);
+  return images.find((image) => Object.hasOwn(catalogThumbnails, image)) || images[0] || "";
+}
+function getPreviewIndex(product) {
+  return Math.max(0, getProductImages(product).indexOf(getPreviewImage(product)));
 }
 
 const AMBIENT_BLUEPRINTS = [
@@ -347,7 +360,7 @@ export default function App() {
     const match = products.find((product) => String(product.id) === id);
     if (match) {
       setSelectedProduct(match);
-      setSelectedImageIndex(0);
+      setSelectedImageIndex(getPreviewIndex(match));
       setActiveSection("productos");
     }
   }, [loading, loadError, products]);
@@ -383,7 +396,7 @@ export default function App() {
     });
   }, [availableProducts, searchTerm, categoryFilter]);
 
-  function openProduct(product, imageIndex = 0) {
+  function openProduct(product, imageIndex = getPreviewIndex(product)) {
     window.history.pushState(
       {
         ...(window.history.state || {}),
@@ -551,6 +564,9 @@ export default function App() {
             <img
               src={currentCover?.sceneImage || DEFAULT_COVER}
               alt=""
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
           <div className="catalog-hero-overlay"></div>
@@ -672,7 +688,8 @@ export default function App() {
                         aria-label={scene.visualScene ? `Ver ambientación de ${scene.title}` : `Ver ${hero.name}`}
                       >
                         <ProductImage
-                          src={scene.visualScene ? scene.sceneImage : (getProductImages(hero)[0] || hero.image_url)}
+                          src={scene.visualScene ? scene.sceneImage : getPreviewImage(hero)}
+                          thumbnail={!scene.visualScene}
                           alt={scene.visualScene ? `Ambientación ilustrativa: ${scene.title}` : hero.name}
                         />
                       </button>
@@ -687,7 +704,8 @@ export default function App() {
                             aria-label={`Ver ${product.name}`}
                           >
                             <ProductImage
-                              src={getProductImages(product)[0] || product.image_url}
+                              src={getPreviewImage(product)}
+                              thumbnail
                               alt={product.name}
                             />
                           </button>
@@ -848,7 +866,7 @@ export default function App() {
                     onClick={() => openProduct(product, 0)}
                     aria-label={`Ver galería de ${product.name}`}
                   >
-                    <ProductImage src={productImages[0] || product.image_url} alt={product.name} thumbnail priority={filteredProducts.indexOf(product) < 4} />
+                    <ProductImage src={getPreviewImage(product)} alt={product.name} thumbnail priority={filteredProducts.indexOf(product) < 4} />
                     <span className="stock-pill">Disponible</span>
                     <span className="view-pill">
                       {productImages.length > 1 ? `${productImages.length} fotos` : "Ver detalle"}
@@ -1044,7 +1062,7 @@ export default function App() {
                       onClick={() => setSelectedImageIndex(index)}
                       aria-label={`Ver imagen ${index + 1}`}
                     >
-                      <img src={image} alt={`${selectedProduct.name} ${index + 1}`} />
+                      <ProductImage src={image} alt={`${selectedProduct.name} ${index + 1}`} thumbnail />
                     </button>
                   ))}
                 </div>
