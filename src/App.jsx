@@ -141,144 +141,54 @@ function getProductImages(product) {
 
 const AMBIENT_BLUEPRINTS = [
   {
-    key: "vanity-claro",
-    title: "Vanity claro",
-    subtitle: "Un rincón ligero y práctico",
-    description: "Blanco, dorado y luz cálida para un espacio de arreglo sencillo pero bien armado.",
+    key: "sala-verde-natural",
+    title: "Un rincón para descansar",
+    subtitle: "Pana verde, madera y naturaleza",
+    description: "Un chaise en verde profundo, una mesa de centro con carácter y un ficus para darle vida a tu sala.",
     visualScene: true,
-    sceneImage: "https://lotgmhfqzthhhadavwlu.supabase.co/storage/v1/object/public/product-images/ambientes/vanity-claro-final-v2.png",
-    productCodes: ["DON-000155", "DON-000010", "DON-000057"],
-    visualQuantities: {
-      "DON-000155": 1,
-      "DON-000010": 1,
-      "DON-000057": 1,
-    },
-    complementCodes: ["DON-000154", "DON-000114"],
+    sceneImage: "/ambientes/sala-verde-editorial.webp",
+    productCodes: ["DON-000153", "DON-000182", "DON-000176"],
+    visualQuantities: { "DON-000153": 1, "DON-000182": 1, "DON-000176": 1 },
+    complementCodes: ["DON-000171", "DON-000140"],
   },
   {
-    key: "comedor-calido",
-    title: "Comedor cálido",
-    subtitle: "Camel, madera y fibras naturales",
-    description: "Una combinación cálida para que las sillas sean protagonistas sin cargar demasiado el espacio.",
+    key: "comedor-farmhouse-natural",
+    title: "Comedor en tonos naturales",
+    subtitle: "Roble gris, tapizado claro y ratán",
+    description: "Una mesa redonda, un par de sillas y una lámpara de fibras naturales para reunirse con calma.",
     visualScene: true,
-    sceneImage: "https://lotgmhfqzthhhadavwlu.supabase.co/storage/v1/object/public/product-images/ambientes/comedor-calido-stock-v2.png",
-    productCodes: ["DON-000150", "DON-000145", "DON-000111", "DON-000051"],
-    visualQuantities: {
-      "DON-000150": 2,
-      "DON-000145": 1,
-      "DON-000111": 1,
-      "DON-000051": 1,
-    },
-    complementCodes: ["DON-000070", "DON-000113"],
+    sceneImage: "/ambientes/comedor-farmhouse-editorial.webp",
+    productCodes: ["DON-000121", "DON-000130", "DON-000111"],
+    visualQuantities: { "DON-000121": 1, "DON-000130": 2, "DON-000111": 1 },
+    complementCodes: ["DON-000113"],
   },
   {
-    key: "rincon-lectura",
-    title: "Rincón de lectura",
-    subtitle: "Cómodo, verde y relajado",
-    description: "Un espacio para leer, descansar o ver una serie con piezas que se sienten más de casa que de catálogo.",
+    key: "oficina-roble-natural",
+    title: "Una oficina que inspira",
+    subtitle: "Roble, gris y luz natural",
+    description: "Un escritorio amplio de 160 cm y una silla giratoria con brazos de madera. Un toque verde completa el espacio.",
     visualScene: true,
-    sceneImage: "https://lotgmhfqzthhhadavwlu.supabase.co/storage/v1/object/public/product-images/ambientes/rincon-lectura-final-v2.png",
-    productCodes: ["DON-000153", "DON-000148", "DON-000042", "DON-000135"],
-    visualQuantities: {
-      "DON-000153": 1,
-      "DON-000148": 1,
-      "DON-000042": 1,
-      "DON-000135": 1,
-    },
-    complementCodes: ["DON-000049", "DON-000112"],
+    sceneImage: "/ambientes/oficina-roble-editorial.webp",
+    productCodes: ["DON-000166", "DON-000157", "DON-000176"],
+    visualQuantities: { "DON-000166": 1, "DON-000157": 1, "DON-000176": 1 },
+    complementCodes: ["DON-000140"],
   },
   {
-    key: "oficina-calida",
-    title: "Oficina cálida",
-    subtitle: "Madera, gris y un espacio de trabajo con estilo",
-    description: "Una oficina de casa sobria y acogedora, con la silla como protagonista y accesorios que aportan orden y calidez.",
-    visualScene: true,
-    sceneImage: "https://lotgmhfqzthhhadavwlu.supabase.co/storage/v1/object/public/product-images/ambientes/oficina-calida-final.png",
-    productCodes: ["DON-000157", "DON-000142", "DON-000045", "DON-000122"],
-    visualQuantities: {
-      "DON-000157": 1,
-      "DON-000142": 1,
-      "DON-000045": 1,
-      "DON-000122": 1,
-    },
-    complementCodes: ["DON-000049", "DON-000067"],
-  },
-  {
-    key: "recamara-boho",
-    title: "Recámara boho",
-    subtitle: "Texturas naturales y luz suave",
-    description: "Una base sencilla para visualizar burós, iluminación y accesorios dentro de una recámara completa.",
-    visualScene: true,
-    sceneImage: "https://lotgmhfqzthhhadavwlu.supabase.co/storage/v1/object/public/product-images/ambientes/recamara-boho-final.png",
-    productCodes: ["DON-000107", "DON-000120", "DON-000060", "DON-000025"],
-    visualQuantities: {
-      "DON-000107": 1,
-      "DON-000120": 2,
-      "DON-000060": 2,
-      "DON-000025": 1,
-    },
-    complementCodes: ["DON-000006", "DON-000067"],
-  },
-  {
-    key: "entrada-recibidor",
-    title: "Entrada con personalidad",
-    subtitle: "La primera impresión también cuenta",
-    description: "Recibidor, espejo, luz y un corredor para armar una entrada útil sin llenarla de muebles.",
-    visualScene: true,
-    sceneImage: "https://lotgmhfqzthhhadavwlu.supabase.co/storage/v1/object/public/product-images/ambientes/entrada-personalidad-final.png",
-    productCodes: ["DON-000054", "DON-000049", "DON-000067", "DON-000137"],
-    visualQuantities: {
-      "DON-000054": 1,
-      "DON-000049": 1,
-      "DON-000067": 1,
-      "DON-000137": 1,
-    },
-    complementCodes: ["DON-000052", "DON-000033"],
-  },
-  {
-    key: "comedor-cava",
-    title: "Comedor con cava",
-    subtitle: "Madera rústica, vino y luz cálida",
-    description: "Comedor con estación para vinos y lámpara colgante de madera para visualizar el conjunto en un ambiente completo.",
-    visualScene: true,
-    sceneImage: "/ambientes/comedor-cava-aprobado.webp",
-    productCodes: ["DON-000118", "DON-000001"],
-    visualQuantities: {
-      "DON-000118": 1,
-      "DON-000001": 1,
-    },
-    complementCodes: [],
-  },
-  {
-    key: "terraza-ratan",
-    title: "Terraza de ratán",
-    subtitle: "Dos piezas que hacen juego",
-    description: "Juego de bar para patio y bar exterior de ratán coordinados en una terraza funcional.",
-    visualScene: true,
-    sceneImage: "/ambientes/terraza-ratan-aprobada.webp",
-    productCodes: ["DON-000078", "DON-000093"],
-    visualQuantities: {
-      "DON-000078": 1,
-      "DON-000093": 1,
-    },
-    complementCodes: [],
-  },
-  {
-    key: "recamara-individual",
-    title: "Recámara individual",
-    subtitle: "Simple, cálida y funcional",
-    description: "Base individual, colchón Memory Foam y un solo buró para visualizar una recámara limpia y práctica.",
-    visualScene: true,
-    sceneImage: "/ambientes/recamara-individual-aprobada.webp",
-    productCodes: ["DON-000020", "DON-000013", "DON-000100"],
-    visualQuantities: {
-      "DON-000020": 1,
-      "DON-000013": 1,
-      "DON-000100": 1,
-    },
-    complementCodes: [],
+    key: "recibidor-fibras",
+    title: "Recibidor con personalidad",
+    subtitle: "Ratán, roble y tonos suaves",
+    description: "Un sillón de madera, un banco acolchado y una mesa lateral para crear un rincón acogedor desde la entrada.",
+    visualScene: false,
+    productCodes: ["DON-000171", "DON-000170", "DON-000140"],
+    visualQuantities: { "DON-000171": 1, "DON-000170": 1, "DON-000140": 1 },
+    complementCodes: ["DON-000176"],
   },
 ];
+
+// Portada editorial: cambia cada semana entre las ambientaciones vigentes.
+// El usuario puede elegir otra sin esperar ni recurrir a animaciones automáticas.
+const COVER_EPOCH = Date.UTC(2026, 11, 28);
+const DEFAULT_COVER = "/ambientes/sala-verde-editorial.webp";
 
 function pickProductsByCodes(products, codes) {
   const byCode = new Map(products.map((product) => [product.code, product]));
@@ -340,6 +250,7 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [selectedAmbient, setSelectedAmbient] = useState(null);
+  const [coverPreference, setCoverPreference] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
 
@@ -505,10 +416,14 @@ export default function App() {
           (product) => Number(product.stock || 0) > 0
         ),
         quantityWarnings,
-        quantityValid: quantityWarnings.length === 0,
+        quantityValid: sceneProducts.length === blueprint.productCodes.length && quantityWarnings.length === 0,
       };
-    }).filter((scene) => scene.products.length >= 2);
+    }).filter((scene) => scene.quantityValid);
   }, [products]);
+  const covers = ambientScenes.filter((scene) => scene.visualScene && scene.sceneImage);
+  const coverWeek = Math.max(0, Math.floor((Date.now() - COVER_EPOCH) / (7 * 86400000)));
+  const currentCover = covers.find((scene) => scene.key === coverPreference)
+    || covers[coverWeek % covers.length];
   const selectedImages = selectedProduct ? getProductImages(selectedProduct) : [];
   const selectedImage =
     selectedImages[selectedImageIndex] || selectedProduct?.image_url || "";
@@ -598,25 +513,39 @@ export default function App() {
         <section className="catalog-hero">
           <div className="catalog-hero-bg">
             <img
-              src="https://lotgmhfqzthhhadavwlu.supabase.co/storage/v1/object/public/product-images/ambientes/comedor-calido-stock-v2.png"
+              src={currentCover?.sceneImage || DEFAULT_COVER}
               alt=""
             />
           </div>
           <div className="catalog-hero-overlay"></div>
           <div className="catalog-hero-content">
             <span className="hero-eyebrow">CATÁLOGO DONATELLO</span>
-            <h1>Encuentra una pieza.<br />Imagina todo el espacio.</h1>
+            <h1>Tu hogar,
+              <br />tu manera de vivir.</h1>
             <p>
-              Explora lo disponible o entra a Ambientes para ver cómo pueden combinarse nuestros productos en espacios reales.
+              Descubre muebles con personalidad y nuevas ideas para crear un espacio que se sienta tuyo.
             </p>
             <div className="hero-actions">
               <a className="hero-btn primary" href="#productos" onClick={(event) => { event.preventDefault(); navigateSection("productos"); }}>Ver productos</a>
-              <a className="hero-btn secondary" href="#ambientes" onClick={(event) => { event.preventDefault(); navigateSection("ambientes"); }}>Explorar ambientes ✨</a>
+              <a className="hero-btn secondary" href="#ambientes" onClick={(event) => { event.preventDefault(); navigateSection("ambientes"); }}>Explorar ambientes</a>
             </div>
           </div>
           <div className="hero-caption">
             <span>Inspiración Donatello</span>
-            <strong>Comedor cálido</strong>
+            <strong>{currentCover?.title || "Un hogar a tu estilo"}</strong>
+            {covers.length > 1 && (
+              <div className="hero-selectors" role="group" aria-label="Elegir portada">
+                {covers.map((scene) => (
+                  <button
+                    type="button"
+                    key={scene.key}
+                    aria-label={scene.title}
+                    aria-pressed={currentCover?.key === scene.key}
+                    onClick={() => setCoverPreference(scene.key)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
@@ -653,17 +582,24 @@ export default function App() {
           </div>
         )}
 
+        {activeSection === "ambientes" && (loading || loadError || ambientScenes.length === 0) && (
+          <section className="state-card">
+            <h3>{loading ? "Cargando ambientes…" : loadError ? "No pudimos cargar los ambientes" : "Estamos preparando nuevos ambientes"}</h3>
+            <p>{loading ? "Consultamos la disponibilidad de las piezas." : "Mientras tanto, puedes explorar el catálogo de productos."}</p>
+            {!loading && <button className="section-home-btn" onClick={() => navigateSection("productos")}>Ver productos →</button>}
+          </section>
+        )}
         {activeSection === "ambientes" && !loading && !loadError && ambientScenes.length > 0 && (
           <section className="ambient-section" id="ambientes">
             <div className="ambient-heading">
               <div>
                 <span className="ambient-kicker">Ideas Donatello</span>
-                <h2>Así podrían verse juntas</h2>
+                <h2>Ideas para vivir tu espacio</h2>
                 <p>
-                  Combinamos productos que están disponibles en el catálogo para ayudarte a imaginar el espacio completo.
+                  Combinaciones de productos disponibles. Elige las piezas que más te gusten y consulta sus fotos reales.
                 </p>
               </div>
-              <span className="ambient-note">Toca cualquier pieza para verla a detalle</span>
+              <span className="ambient-note">Las ambientaciones son ilustrativas</span>
             </div>
 
             <div className="ambient-grid">
@@ -685,21 +621,28 @@ export default function App() {
                       <p>{scene.description}</p>
                     </div>
 
-                    <div className="ambient-collage">
+                    <div className={`ambient-collage${scene.visualScene ? " editorial" : ""}`}>
                       <button
                         type="button"
                         className="ambient-hero"
-                        onClick={() => openProduct(hero)}
-                        aria-label={`Ver ${hero.name}`}
+                        onClick={() => {
+                          if (scene.visualScene) {
+                            setSelectedAmbient(scene);
+                            track("ambient_preview_open", { ambient: scene.key });
+                          } else {
+                            openProduct(hero);
+                          }
+                        }}
+                        aria-label={scene.visualScene ? `Ver ambientación de ${scene.title}` : `Ver ${hero.name}`}
                       >
                         <ProductImage
-                          src={getProductImages(hero)[0] || hero.image_url}
-                          alt={hero.name}
+                          src={scene.visualScene ? scene.sceneImage : (getProductImages(hero)[0] || hero.image_url)}
+                          alt={scene.visualScene ? `Ambientación ilustrativa: ${scene.title}` : hero.name}
                         />
                       </button>
 
-                      <div className="ambient-thumbs">
-                        {scene.products.slice(1, 4).map((product) => (
+                      <div className="ambient-thumbs" style={{ gridTemplateRows: `repeat(${scene.visualScene ? scene.products.length : scene.products.length - 1}, minmax(0,1fr))` }}>
+                        {(scene.visualScene ? scene.products : scene.products.slice(1)).map((product) => (
                           <button
                             type="button"
                             className="ambient-thumb"
@@ -725,7 +668,7 @@ export default function App() {
                           track("ambient_preview_open", { ambient: scene.key });
                         }}
                       >
-                        ✨ Ver cómo se vería el ambiente completo
+                        Ver ambiente completo
                       </button>
                     )}
 
@@ -2682,7 +2625,7 @@ const styles = `
   .catalog-hero-overlay {
     z-index: 1;
     background:
-      linear-gradient(90deg, rgba(5,15,11,.90) 0%, rgba(5,15,11,.72) 43%, rgba(5,15,11,.16) 78%),
+      linear-gradient(90deg, rgba(5,15,11,.88) 0%, rgba(5,15,11,.67) 36%, rgba(5,15,11,.07) 79%),
       linear-gradient(0deg, rgba(5,15,11,.28), transparent 50%);
   }
   .catalog-hero-content {
@@ -2752,6 +2695,26 @@ const styles = `
   }
   .hero-caption span,
   .hero-caption strong { display: block; }
+  .hero-selectors { display: flex; gap: 4px; margin: 5px -5px -5px; }
+  .hero-selectors button {
+    border: 0; background: transparent; padding: 8px 5px; cursor: pointer;
+    min-width: 30px; min-height: 30px;
+  }
+  .hero-selectors button::after {
+    content: ""; display: block; width: 20px; height: 4px;
+    border-radius: 8px; background: rgba(255,255,255,.42);
+  }
+  .hero-selectors button[aria-pressed="true"]::after { background: #e6c37a; }
+  .hero-selectors button:focus-visible { outline: 2px solid #e6c37a; border-radius: 5px; }
+  .ambient-collage.editorial { grid-template-columns: 3fr 1fr; height: 275px; }
+  .ambient-collage.editorial .ambient-hero .product-image { object-fit: cover; }
+  .ambient-collage.editorial .ambient-thumb .product-image { object-fit: contain; background: #f7f2e9; }
+  @media (max-width: 560px) {
+    .ambient-collage.editorial { height: auto; grid-template-columns: 1fr; gap: 6px; }
+    .ambient-collage.editorial .ambient-hero { aspect-ratio: 16 / 10; border-radius: 14px; }
+    .ambient-collage.editorial .ambient-thumbs { grid-template-rows: 1fr !important; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .ambient-collage.editorial .ambient-thumb { aspect-ratio: 1; border-radius: 9px; }
+  }
   .hero-caption span { color: var(--gold-soft); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
   .hero-caption strong { margin-top: 2px; font-family: Georgia,"Times New Roman",serif; font-size: .95rem; }
 
@@ -2893,7 +2856,7 @@ const styles = `
       border-radius: 20px;
     }
     .catalog-hero-bg img {
-      object-position: 54% center;
+      object-position: 69% center;
     }
     .catalog-hero-overlay {
       background:
