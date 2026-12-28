@@ -183,6 +183,42 @@ const AMBIENT_BLUEPRINTS = [
     visualQuantities: { "DON-000171": 1, "DON-000170": 1, "DON-000140": 1 },
     complementCodes: ["DON-000176"],
   },
+  {
+    key: "terraza-ratan-premium",
+    title: "Una terraza para compartir",
+    subtitle: "Ratán gris y aire libre",
+    description: "Un juego de bar de cinco piezas y una barra de ratán para disfrutar de una reunión al aire libre.",
+    visualScene: true,
+    cover: false,
+    sceneImage: "/ambientes/terraza-ratan-editorial.webp",
+    productCodes: ["DON-000078", "DON-000093"],
+    visualQuantities: { "DON-000078": 1, "DON-000093": 1 },
+    complementCodes: ["DON-000081", "DON-000094"],
+  },
+  {
+    key: "recamara-individual-serena",
+    title: "Una recámara para descansar",
+    subtitle: "Metal blanco, nogal y textiles suaves",
+    description: "Una cama individual con colchón Memory Foam y buró de madera para crear un espacio cómodo y funcional.",
+    visualScene: true,
+    cover: false,
+    sceneImage: "/ambientes/recamara-serena-editorial.webp",
+    productCodes: ["DON-000107", "DON-000013", "DON-000100"],
+    visualQuantities: { "DON-000107": 1, "DON-000013": 1, "DON-000100": 1 },
+    complementCodes: ["DON-000006"],
+  },
+  {
+    key: "bano-roble-dorado",
+    title: "Un baño con luz y calidez",
+    subtitle: "Madera acanalada y latón dorado",
+    description: "Un gabinete de pared en madera clara y una lámpara dorada de tres pantallas de vidrio para renovar el baño.",
+    visualScene: true,
+    cover: false,
+    sceneImage: "/ambientes/bano-roble-editorial.webp",
+    productCodes: ["DON-000161", "DON-000168"],
+    visualQuantities: { "DON-000161": 1, "DON-000168": 1 },
+    complementCodes: ["DON-000074"],
+  },
 ];
 
 // Portada editorial: cambia cada semana entre las ambientaciones vigentes.
@@ -420,7 +456,7 @@ export default function App() {
       };
     }).filter((scene) => scene.quantityValid);
   }, [products]);
-  const covers = ambientScenes.filter((scene) => scene.visualScene && scene.sceneImage);
+  const covers = ambientScenes.filter((scene) => scene.visualScene && scene.sceneImage && scene.cover !== false);
   const coverWeek = Math.max(0, Math.floor((Date.now() - COVER_EPOCH) / (7 * 86400000)));
   const currentCover = covers.find((scene) => scene.key === coverPreference)
     || covers[coverWeek % covers.length];
@@ -641,7 +677,7 @@ export default function App() {
                         />
                       </button>
 
-                      <div className="ambient-thumbs" style={{ gridTemplateRows: `repeat(${scene.visualScene ? scene.products.length : scene.products.length - 1}, minmax(0,1fr))` }}>
+                      <div className="ambient-thumbs" style={{ "--ambient-thumb-count": scene.visualScene ? scene.products.length : scene.products.length - 1, gridTemplateRows: `repeat(${scene.visualScene ? scene.products.length : scene.products.length - 1}, minmax(0,1fr))` }}>
                         {(scene.visualScene ? scene.products : scene.products.slice(1)).map((product) => (
                           <button
                             type="button"
@@ -2712,7 +2748,7 @@ const styles = `
   @media (max-width: 560px) {
     .ambient-collage.editorial { height: auto; grid-template-columns: 1fr; gap: 6px; }
     .ambient-collage.editorial .ambient-hero { aspect-ratio: 16 / 10; border-radius: 14px; }
-    .ambient-collage.editorial .ambient-thumbs { grid-template-rows: 1fr !important; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .ambient-collage.editorial .ambient-thumbs { grid-template-rows: 1fr !important; grid-template-columns: repeat(var(--ambient-thumb-count, 3),minmax(0,1fr)); }
     .ambient-collage.editorial .ambient-thumb { aspect-ratio: 1; border-radius: 9px; }
   }
   .hero-caption span { color: var(--gold-soft); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
