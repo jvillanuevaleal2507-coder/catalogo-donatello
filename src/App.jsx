@@ -2852,19 +2852,25 @@ const styles = `
     }
 
     .catalog-hero {
-      min-height: 520px;
+      min-height: 0;
       border-radius: 20px;
+      background: #10251b;
+    }
+    .catalog-hero-bg {
+      height: 240px;
+      bottom: auto;
     }
     .catalog-hero-bg img {
-      object-position: 69% center;
+      object-position: center;
     }
     .catalog-hero-overlay {
-      background:
-        linear-gradient(0deg, rgba(5,15,11,.94) 0%, rgba(5,15,11,.72) 47%, rgba(5,15,11,.18) 82%);
+      height: 244px;
+      bottom: auto;
+      background: linear-gradient(0deg, #10251b 0%, rgba(16,37,27,.42) 22%, transparent 60%);
     }
     .catalog-hero-content {
       width: 100%;
-      padding: 238px 20px 78px;
+      padding: 224px 20px 28px;
     }
     .catalog-hero h1 {
       font-size: clamp(2.2rem,12vw,3.35rem);
