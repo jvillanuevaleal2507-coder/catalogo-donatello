@@ -29,6 +29,10 @@
       "destination": "/terminos.html"
     },
     {
+      "source": "/track/catalog-event",
+      "destination": "/api/catalog-event"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

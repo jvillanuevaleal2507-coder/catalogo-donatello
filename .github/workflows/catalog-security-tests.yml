@@ -1,0 +1,32 @@
+name: Donatello - seguridad de analítica aislada
+on:
+  push:
+    branches: ['security/donatello-block-1']
+  pull_request:
+    paths: ['api/catalog-event.js','src/commercialTelemetry.js','supabase/staged/catalog_analytics*.sql','tests/catalog-analytics-security.test.mjs','tests/sql/catalog_analytics_isolated.sql','.github/workflows/catalog-security-tests.yml']
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: synthetic-ci-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/catalog-analytics-security.test.mjs tests/catalog-search-privacy.test.mjs
+      - run: node scripts/verify-seo.mjs
+      - name: PostgreSQL aislado, sin secretos productivos
+        env:
+          PGPASSWORD: synthetic-ci-only
+        run: psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/sql/catalog_analytics_isolated.sql
